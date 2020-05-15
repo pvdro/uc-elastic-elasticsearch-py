@@ -181,7 +181,7 @@ class MlClient(NamespacedClient):
         :arg job_id: The ID of the job to delete
         :arg force: True if the job should be forcefully deleted
         :arg wait_for_completion: Should this request wait until the
-            operation has completed before returning  Default: True
+            operation has completed before returning    Default: True
         """
         if job_id in SKIP_IN_PATH:
             raise ValueError("Empty value passed for a required argument 'job_id'.")
@@ -247,7 +247,7 @@ class MlClient(NamespacedClient):
         :arg explain: Whether to include a commentary on how the
             structure was derived
         :arg format: Optional parameter to specify the high level file
-            format  Valid choices: ndjson, xml, delimited, semi_structured_text
+            format   Valid choices: ndjson, xml, delimited, semi_structured_text
         :arg grok_pattern: Optional parameter to specify the Grok
             pattern that should be used to extract fields from messages in a semi-
             structured text file
@@ -257,7 +257,7 @@ class MlClient(NamespacedClient):
             permitted in a single message when lines are merged to create messages.
             Default: 10000
         :arg lines_to_sample: How many lines of the file should be
-            included in the analysis  Default: 1000
+            included in the analysis    Default: 1000
         :arg quote: Optional parameter to specify the quote character
             for a delimited file - must be a single character
         :arg should_trim_fields: Optional parameter to specify whether
@@ -434,38 +434,6 @@ class MlClient(NamespacedClient):
             body=body,
         )
 
-    @query_params("from_", "size")
-    def get_categories(
-        self, job_id, body=None, category_id=None, params=None, headers=None
-    ):
-        """
-        Retrieves anomaly detection job results for one or more categories.
-        `<https://www.elastic.co/guide/en/elasticsearch/reference/7.8/ml-get-category.html>`_
-
-        :arg job_id: The name of the job
-        :arg body: Category selection details if not provided in URI
-        :arg category_id: The identifier of the category definition of
-            interest
-        :arg from_: skips a number of categories
-        :arg size: specifies a max number of categories to get
-        """
-        # from is a reserved word so it cannot be used, use from_ instead
-        if "from_" in params:
-            params["from"] = params.pop("from_")
-
-        if job_id in SKIP_IN_PATH:
-            raise ValueError("Empty value passed for a required argument 'job_id'.")
-
-        return self.transport.perform_request(
-            "POST",
-            _make_path(
-                "_ml", "anomaly_detectors", job_id, "results", "categories", category_id
-            ),
-            params=params,
-            headers=headers,
-            body=body,
-        )
-
     @query_params("allow_no_datafeeds")
     def get_datafeed_stats(self, datafeed_id=None, params=None, headers=None):
         """
@@ -600,43 +568,6 @@ class MlClient(NamespacedClient):
             _make_path("_ml", "anomaly_detectors", job_id),
             params=params,
             headers=headers,
-        )
-
-    @query_params("desc", "end", "from_", "size", "sort", "start")
-    def get_model_snapshots(
-        self, job_id, body=None, snapshot_id=None, params=None, headers=None
-    ):
-        """
-        Retrieves information about model snapshots.
-        `<https://www.elastic.co/guide/en/elasticsearch/reference/7.8/ml-get-snapshot.html>`_
-
-        :arg job_id: The ID of the job to fetch
-        :arg body: Model snapshot selection criteria
-        :arg snapshot_id: The ID of the snapshot to fetch
-        :arg desc: True if the results should be sorted in descending
-            order
-        :arg end: The filter 'end' query parameter
-        :arg from_: Skips a number of documents
-        :arg size: The default number of documents returned in queries
-            as a string.
-        :arg sort: Name of the field to sort on
-        :arg start: The filter 'start' query parameter
-        """
-        # from is a reserved word so it cannot be used, use from_ instead
-        if "from_" in params:
-            params["from"] = params.pop("from_")
-
-        if job_id in SKIP_IN_PATH:
-            raise ValueError("Empty value passed for a required argument 'job_id'.")
-
-        return self.transport.perform_request(
-            "POST",
-            _make_path(
-                "_ml", "anomaly_detectors", job_id, "model_snapshots", snapshot_id
-            ),
-            params=params,
-            headers=headers,
-            body=body,
         )
 
     @query_params(
@@ -879,7 +810,7 @@ class MlClient(NamespacedClient):
         :arg allow_no_indices: Ignore if the source indices expressions
             resolves to no concrete indices (default: true)
         :arg expand_wildcards: Whether source index expressions should
-            get expanded to open or closed indices (default: open)  Valid choices:
+            get expanded to open or closed indices (default: open)   Valid choices:
             open, closed, hidden, none, all
         :arg ignore_throttled: Ignore indices that are marked as
             throttled (default: true)
@@ -935,39 +866,6 @@ class MlClient(NamespacedClient):
         return self.transport.perform_request(
             "PUT",
             _make_path("_ml", "anomaly_detectors", job_id),
-            params=params,
-            headers=headers,
-            body=body,
-        )
-
-    @query_params("delete_intervening_results")
-    def revert_model_snapshot(
-        self, job_id, snapshot_id, body=None, params=None, headers=None
-    ):
-        """
-        Reverts to a specific snapshot.
-        `<https://www.elastic.co/guide/en/elasticsearch/reference/7.8/ml-revert-snapshot.html>`_
-
-        :arg job_id: The ID of the job to fetch
-        :arg snapshot_id: The ID of the snapshot to revert to
-        :arg body: Reversion options
-        :arg delete_intervening_results: Should we reset the results
-            back to the time of the snapshot?
-        """
-        for param in (job_id, snapshot_id):
-            if param in SKIP_IN_PATH:
-                raise ValueError("Empty value passed for a required argument.")
-
-        return self.transport.perform_request(
-            "POST",
-            _make_path(
-                "_ml",
-                "anomaly_detectors",
-                job_id,
-                "model_snapshots",
-                snapshot_id,
-                "_revert",
-            ),
             params=params,
             headers=headers,
             body=body,
@@ -1055,7 +953,7 @@ class MlClient(NamespacedClient):
         :arg allow_no_indices: Ignore if the source indices expressions
             resolves to no concrete indices (default: true)
         :arg expand_wildcards: Whether source index expressions should
-            get expanded to open or closed indices (default: open)  Valid choices:
+            get expanded to open or closed indices (default: open)   Valid choices:
             open, closed, hidden, none, all
         :arg ignore_throttled: Ignore indices that are marked as
             throttled (default: true)
@@ -1111,37 +1009,6 @@ class MlClient(NamespacedClient):
         return self.transport.perform_request(
             "POST",
             _make_path("_ml", "anomaly_detectors", job_id, "_update"),
-            params=params,
-            headers=headers,
-            body=body,
-        )
-
-    @query_params()
-    def update_model_snapshot(
-        self, job_id, snapshot_id, body, params=None, headers=None
-    ):
-        """
-        Updates certain properties of a snapshot.
-        `<https://www.elastic.co/guide/en/elasticsearch/reference/7.8/ml-update-snapshot.html>`_
-
-        :arg job_id: The ID of the job to fetch
-        :arg snapshot_id: The ID of the snapshot to update
-        :arg body: The model snapshot properties to update
-        """
-        for param in (job_id, snapshot_id, body):
-            if param in SKIP_IN_PATH:
-                raise ValueError("Empty value passed for a required argument.")
-
-        return self.transport.perform_request(
-            "POST",
-            _make_path(
-                "_ml",
-                "anomaly_detectors",
-                job_id,
-                "model_snapshots",
-                snapshot_id,
-                "_update",
-            ),
             params=params,
             headers=headers,
             body=body,
@@ -1232,10 +1099,10 @@ class MlClient(NamespacedClient):
         :arg id: The ID of the data frame analytics to fetch
         :arg allow_no_match: Whether to ignore if a wildcard expression
             matches no data frame analytics. (This includes `_all` string or when no
-            data frame analytics have been specified)  Default: True
+            data frame analytics have been specified)    Default: True
         :arg from_: skips a number of analytics
-        :arg size: specifies a max number of analytics to get  Default:
-            100
+        :arg size: specifies a max number of analytics to get
+            Default: 100
         """
         # from is a reserved word so it cannot be used, use from_ instead
         if "from_" in params:
@@ -1257,10 +1124,10 @@ class MlClient(NamespacedClient):
         :arg id: The ID of the data frame analytics stats to fetch
         :arg allow_no_match: Whether to ignore if a wildcard expression
             matches no data frame analytics. (This includes `_all` string or when no
-            data frame analytics have been specified)  Default: True
+            data frame analytics have been specified)    Default: True
         :arg from_: skips a number of analytics
-        :arg size: specifies a max number of analytics to get  Default:
-            100
+        :arg size: specifies a max number of analytics to get
+            Default: 100
         """
         # from is a reserved word so it cannot be used, use from_ instead
         if "from_" in params:
@@ -1362,25 +1229,6 @@ class MlClient(NamespacedClient):
             headers=headers,
         )
 
-    @query_params()
-    def explain_data_frame_analytics(
-        self, body=None, id=None, params=None, headers=None
-    ):
-        """
-        Explains a data frame analytics config.
-        `<https://www.elastic.co/guide/en/elasticsearch/reference/7.8/explain-dfanalytics.html>`_
-
-        :arg body: The data frame analytics config to explain
-        :arg id: The ID of the data frame analytics to explain
-        """
-        return self.transport.perform_request(
-            "POST",
-            _make_path("_ml", "data_frame", "analytics", id, "_explain"),
-            params=params,
-            headers=headers,
-            body=body,
-        )
-
     @query_params(
         "allow_no_match",
         "decompress_definition",
@@ -1397,10 +1245,10 @@ class MlClient(NamespacedClient):
         :arg model_id: The ID of the trained models to fetch
         :arg allow_no_match: Whether to ignore if a wildcard expression
             matches no trained models. (This includes `_all` string or when no
-            trained models have been specified)  Default: True
+            trained models have been specified)    Default: True
         :arg decompress_definition: Should the model definition be
             decompressed into valid JSON or returned in a custom compressed format.
-            Defaults to true.  Default: True
+            Defaults to true.    Default: True
         :arg from_: skips a number of trained models
         :arg include_model_definition: Should the full model definition
             be included in the results. These definitions can be large. So be
@@ -1430,7 +1278,7 @@ class MlClient(NamespacedClient):
         :arg model_id: The ID of the trained models stats to fetch
         :arg allow_no_match: Whether to ignore if a wildcard expression
             matches no trained models. (This includes `_all` string or when no
-            trained models have been specified)  Default: True
+            trained models have been specified)    Default: True
         :arg from_: skips a number of trained models
         :arg size: specifies a max number of trained models to get
             Default: 100
@@ -1482,6 +1330,158 @@ class MlClient(NamespacedClient):
         return self.transport.perform_request(
             "POST",
             "/_ml/anomaly_detectors/_estimate_model_memory",
+            params=params,
+            headers=headers,
+            body=body,
+        )
+
+    @query_params()
+    def explain_data_frame_analytics(
+        self, body=None, id=None, params=None, headers=None
+    ):
+        """
+        Explains a data frame analytics config.
+        `<https://www.elastic.co/guide/en/elasticsearch/reference/7.8/explain-dfanalytics.html>`_
+
+        :arg body: The data frame analytics config to explain
+        :arg id: The ID of the data frame analytics to explain
+        """
+        return self.transport.perform_request(
+            "POST",
+            _make_path("_ml", "data_frame", "analytics", id, "_explain"),
+            params=params,
+            headers=headers,
+            body=body,
+        )
+
+    @query_params("from_", "size")
+    def get_categories(
+        self, job_id, body=None, category_id=None, params=None, headers=None
+    ):
+        """
+        Retrieves anomaly detection job results for one or more categories.
+        `<https://www.elastic.co/guide/en/elasticsearch/reference/7.8/ml-get-category.html>`_
+
+        :arg job_id: The name of the job
+        :arg body: Category selection details if not provided in URI
+        :arg category_id: The identifier of the category definition of
+            interest
+        :arg from_: skips a number of categories
+        :arg size: specifies a max number of categories to get
+        """
+        # from is a reserved word so it cannot be used, use from_ instead
+        if "from_" in params:
+            params["from"] = params.pop("from_")
+
+        if job_id in SKIP_IN_PATH:
+            raise ValueError("Empty value passed for a required argument 'job_id'.")
+
+        return self.transport.perform_request(
+            "POST",
+            _make_path(
+                "_ml", "anomaly_detectors", job_id, "results", "categories", category_id
+            ),
+            params=params,
+            headers=headers,
+            body=body,
+        )
+
+    @query_params("desc", "end", "from_", "size", "sort", "start")
+    def get_model_snapshots(
+        self, job_id, body=None, snapshot_id=None, params=None, headers=None
+    ):
+        """
+        Retrieves information about model snapshots.
+        `<https://www.elastic.co/guide/en/elasticsearch/reference/7.8/ml-get-snapshot.html>`_
+
+        :arg job_id: The ID of the job to fetch
+        :arg body: Model snapshot selection criteria
+        :arg snapshot_id: The ID of the snapshot to fetch
+        :arg desc: True if the results should be sorted in descending
+            order
+        :arg end: The filter 'end' query parameter
+        :arg from_: Skips a number of documents
+        :arg size: The default number of documents returned in queries
+            as a string.
+        :arg sort: Name of the field to sort on
+        :arg start: The filter 'start' query parameter
+        """
+        # from is a reserved word so it cannot be used, use from_ instead
+        if "from_" in params:
+            params["from"] = params.pop("from_")
+
+        if job_id in SKIP_IN_PATH:
+            raise ValueError("Empty value passed for a required argument 'job_id'.")
+
+        return self.transport.perform_request(
+            "POST",
+            _make_path(
+                "_ml", "anomaly_detectors", job_id, "model_snapshots", snapshot_id
+            ),
+            params=params,
+            headers=headers,
+            body=body,
+        )
+
+    @query_params("delete_intervening_results")
+    def revert_model_snapshot(
+        self, job_id, snapshot_id, body=None, params=None, headers=None
+    ):
+        """
+        Reverts to a specific snapshot.
+        `<https://www.elastic.co/guide/en/elasticsearch/reference/7.8/ml-revert-snapshot.html>`_
+
+        :arg job_id: The ID of the job to fetch
+        :arg snapshot_id: The ID of the snapshot to revert to
+        :arg body: Reversion options
+        :arg delete_intervening_results: Should we reset the results
+            back to the time of the snapshot?
+        """
+        for param in (job_id, snapshot_id):
+            if param in SKIP_IN_PATH:
+                raise ValueError("Empty value passed for a required argument.")
+
+        return self.transport.perform_request(
+            "POST",
+            _make_path(
+                "_ml",
+                "anomaly_detectors",
+                job_id,
+                "model_snapshots",
+                snapshot_id,
+                "_revert",
+            ),
+            params=params,
+            headers=headers,
+            body=body,
+        )
+
+    @query_params()
+    def update_model_snapshot(
+        self, job_id, snapshot_id, body, params=None, headers=None
+    ):
+        """
+        Updates certain properties of a snapshot.
+        `<https://www.elastic.co/guide/en/elasticsearch/reference/7.8/ml-update-snapshot.html>`_
+
+        :arg job_id: The ID of the job to fetch
+        :arg snapshot_id: The ID of the snapshot to update
+        :arg body: The model snapshot properties to update
+        """
+        for param in (job_id, snapshot_id, body):
+            if param in SKIP_IN_PATH:
+                raise ValueError("Empty value passed for a required argument.")
+
+        return self.transport.perform_request(
+            "POST",
+            _make_path(
+                "_ml",
+                "anomaly_detectors",
+                job_id,
+                "model_snapshots",
+                snapshot_id,
+                "_update",
+            ),
             params=params,
             headers=headers,
             body=body,

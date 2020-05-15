@@ -36,24 +36,6 @@ class AutoscalingClient(NamespacedClient):
         )
 
     @query_params()
-    def get_autoscaling_policy(self, name, params=None, headers=None):
-        """
-        Retrieves an autoscaling policy.
-        `<https://www.elastic.co/guide/en/elasticsearch/reference/current/autoscaling-get-autoscaling-policy.html>`_
-
-        :arg name: the name of the autoscaling policy
-        """
-        if name in SKIP_IN_PATH:
-            raise ValueError("Empty value passed for a required argument 'name'.")
-
-        return self.transport.perform_request(
-            "GET",
-            _make_path("_autoscaling", "policy", name),
-            params=params,
-            headers=headers,
-        )
-
-    @query_params()
     def put_autoscaling_policy(self, name, body, params=None, headers=None):
         """
         Creates a new autoscaling policy.
@@ -72,4 +54,22 @@ class AutoscalingClient(NamespacedClient):
             params=params,
             headers=headers,
             body=body,
+        )
+
+    @query_params()
+    def get_autoscaling_policy(self, name, params=None, headers=None):
+        """
+        Retrieves an autoscaling policy.
+        `<https://www.elastic.co/guide/en/elasticsearch/reference/current/autoscaling-get-autoscaling-policy.html>`_
+
+        :arg name: the name of the autoscaling policy
+        """
+        if name in SKIP_IN_PATH:
+            raise ValueError("Empty value passed for a required argument 'name'.")
+
+        return self.transport.perform_request(
+            "GET",
+            _make_path("_autoscaling", "policy", name),
+            params=params,
+            headers=headers,
         )
