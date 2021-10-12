@@ -36,3 +36,25 @@ class MigrationClient(NamespacedClient):
             params=params,
             headers=headers,
         )
+
+    @query_params()
+    async def get_feature_upgrade_status(self, params=None, headers=None):
+        """
+        Find out whether system features need to be upgraded or not
+
+        `<https://www.elastic.co/guide/en/elasticsearch/reference/master/migration-api-feature-upgrade.html>`_
+        """
+        return await self.transport.perform_request(
+            "GET", "/_migration/system_features", params=params, headers=headers
+        )
+
+    @query_params()
+    async def post_feature_upgrade(self, params=None, headers=None):
+        """
+        Begin upgrades for system features
+
+        `<https://www.elastic.co/guide/en/elasticsearch/reference/master/migration-api-feature-upgrade.html>`_
+        """
+        return await self.transport.perform_request(
+            "POST", "/_migration/system_features", params=params, headers=headers
+        )
