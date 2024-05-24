@@ -1,4 +1,4 @@
-// inference/put-inference.asciidoc:552
+// inference/put-inference.asciidoc:623
 
 [source, python]
 ----
