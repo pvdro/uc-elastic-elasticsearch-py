@@ -1,0 +1,17 @@
+// inference/put-inference.asciidoc:825
+
+[source, python]
+----
+resp = client.inference.put_model(
+    task_type="text_embedding",
+    inference_id="mistral-embeddings-test",
+    body={
+        "service": "mistral",
+        "service_settings": {
+            "api_key": "<api_key>",
+            "model": "mistral-embed",
+        },
+    },
+)
+print(resp)
+----
